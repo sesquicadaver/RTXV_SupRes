@@ -17,6 +17,8 @@
 
 Синтез смуг: [Code/security review lane](bc-2cb0d810-ee53-5fc6-a0e7-63fd310d6ba4) → REQUEST CHANGES; [Architecture devil-advocate lane](bc-b1f3154e-49bd-5f31-a260-e745d2ae3853) → **BLOCK**. Фінал: **REQUEST CHANGES** / архітектура **BLOCK** (product `rtx-vsr` не збирається після GUI-split; немає замкненого Qt gate).
 
+**План виправлень (APPROVED, consensus):** `.omx/plans/2026-12-02-review-fixes.md` — BLOCK-slice F1+F2+F3; перевірено Architect+Critic: без неприйнятних регресій Session media / QProcess API / packaging.
+
 ### CRITICAL / HIGH — виправити першими
 
 - CRITICAL: `src/gui/window_profile.cpp` викликає `read_rtx::gui::params_line` замість `rtx::gui::read_params_line` (рядки ~134, ~206). Product GUI з Qt не збирається.
