@@ -12,3 +12,34 @@
 - SRT caller не має окремого локального порту, якщо його немає у зібраному FFmpeg. Rendezvous використовує один порт у URL.
 - Резервний шлях без VSR — найближчий сусід по NV12, не якісний масштабувальник. Колір при цьому лишається матрицею джерела.
 - Візуальне порівняння бенчмарку виконується у програмі-споживачі. Час у таблиці — обробка проксі, без камери, мережі й показу.
+
+## Рев’ю 2026-12-02 (повне код + архітектура)
+
+Синтез смуг: [Code/security review lane](bc-2cb0d810-ee53-5fc6-a0e7-63fd310d6ba4) → REQUEST CHANGES; [Architecture devil-advocate lane](bc-b1f3154e-49bd-5f31-a260-e745d2ae3853) → **BLOCK**. Фінал: **REQUEST CHANGES** / архітектура **BLOCK** (product `rtx-vsr` не збирається після GUI-split; немає замкненого Qt gate).
+
+### CRITICAL / HIGH — виправити першими
+
+- CRITICAL: `src/gui/window_profile.cpp` викликає `read_rtx::gui::params_line` замість `rtx::gui::read_params_line` (рядки ~134, ~206). Product GUI з Qt не збирається.
+- HIGH: `src/hls_server.cpp` — клієнти `.detach()`; `stop()` чекає `inflight_` лише ~5 с, далі деструктор може знищити об’єкт під живими потоками (UAF при повільній віддачі); немає cap на concurrent GET.
+- HIGH: `src/profile.cpp` `atomic_write` на Windows: `std::filesystem::rename` без `MoveFileExW(... REPLACE_EXISTING ...)` і без `FlushFileBuffers` / `WRITE_THROUGH` (на відміну від `src/metrics.cpp`).
+- HIGH: GUI round-trip шляхів через `QString::fromStdString` / `toStdString` для частини полів (`window_profile.cpp`) суперечить SPEC «UTF-8 → wide, не ACP».
+- HIGH: `packaging/setup_build.ps1` `Expand-ArchiveSafe` — `StartsWith($destFull)` без trailing separator (zip-slip префікс).
+- HIGH: `packaging/rtx-vsr.iss` SignTool закоментований; `components[].sha256` у stage не перевіряється при install (лише VC++/driver).
+
+### MEDIUM
+
+- `src/gpu_probe.cpp`: `LoadLibraryA("nvcuda.dll")` без `LOAD_LIBRARY_SEARCH_SYSTEM32` — ризик DLL plant.
+- Неповний/case-sensitive denylist секретів у `password_access_error` / `redact` (`pass`, `Passphrase` тощо).
+- HLS без автентифікації при non-loopback bind; temp `rtx-vsr-hls-<pid>` не прибирається.
+- God-object `Session` у `pipeline.cpp`; логічний god-object `Window`; dual-path GUI↔CLI (role/codec/RTP heuristics лише в GUI, без спільних тестів).
+- Doctor probe на primary CUDA context ≠ FFmpeg `hw_device` у `run` — «effect confirmed» не тотожний pipeline path.
+- RTX Video API process-global singleton; тримати QProcess-split; зафіксувати invariant.
+- `docs/SPEC_MATRIX.md`: рядок бенчмарка вказує `window.cpp`, логіка в `window_benchmark.cpp`.
+
+### Anti-stub / що тримається
+
+- Без SDK: fail-closed (`create_frame_processor` → nullptr, doctor/run код 3).
+- VSR evaluate fail → explicit bypass, не фейковий успіх.
+- Каталог відсікає ftp/sftp/smb/icecast; паролі в URL/query відхиляються на CLI/GUI/run.
+- HLS path containment через `weakly_canonical` + `lexically_relative`.
+- Циклів у `#include` між заголовками немає.
