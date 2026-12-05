@@ -213,7 +213,7 @@ if(WIN32)
 endif()
 
 enable_testing()
-foreach(test_name adaptive mailbox metrics endpoint catalog run_without_sdk timestamps color transport rtp_mpegts profile install_check audio_copy)
+foreach(test_name adaptive mailbox metrics endpoint catalog run_without_sdk timestamps color transport rtp_mpegts profile install_check audio_copy hls_server)
   add_executable(test_${test_name} tests/test_${test_name}.cpp)
   rtx_link_rtx_core(test_${test_name})
   add_test(NAME ${test_name} COMMAND test_${test_name})

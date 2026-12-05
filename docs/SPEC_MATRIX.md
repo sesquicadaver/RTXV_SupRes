@@ -25,7 +25,7 @@
 | `AVFrame::duration` лише з libavutil 58 | `src/pipeline.cpp` | компіляція на FFmpeg 4/5 (`pkt_duration`) і 6 |
 | Прапори C++ не потрапляють у nvcc; перевірка компіляції `.cu` не видає себе за SDK | `CMakeLists.txt`, `ci/compile_check/`, `.github/workflows/ci.yml` (`Jimver/cuda-toolkit@v0.2.36`, CUDA `12.6.3`) | job `windows-cuda` (`RTX_CI_COMPILE_CHECK`). Окремого job `cuda-compile` немає |
 | CUDA-контекст процесора закривається до звільнення `hw_device` | `src/pipeline.cpp` | порядок у `~Session()` |
-| Профіль JSON схеми 1, атомарний запис; відео з паролем відхиляється | `src/profile.cpp`, `src/pipeline.cpp` | `tests/test_profile.cpp` |
+| Профіль JSON схеми 1, атомарний запис (Win: `MoveFileExW` REPLACE+WRITE_THROUGH + flush); відео з паролем відхиляється | `src/profile.cpp`, `src/pipeline.cpp` | `tests/test_profile.cpp` (round-trip + overwrite) |
 | `doctor --json`; події стану й метрики на stdout; `stop` на stdin | `src/report.cpp`, `src/cli.cpp`, `src/pipeline.cpp` | `tests/test_profile.cpp`; `doctor --json` без SDK завершується кодом 3 |
 | Обраний GPU є в списку за індексом; перевірка списку окремо від створення SDK | `src/report.cpp`, `src/processor_factory.cpp` | `tests/test_profile.cpp` (`gpu_list_blocker`) |
 | Лише адреса і порт: без імені користувача, пароля і протоколів з обов'язковою авторизацією | `src/profile.cpp`, `src/catalog.cpp`, `src/cli.cpp`, `src/gui/window.cpp` | `tests/test_profile.cpp`, `tests/test_catalog.cpp` |
@@ -46,7 +46,7 @@
 | Метрики на диск з flush перед rename | `src/metrics.cpp` | `FlushFileBuffers` / `fsync` |
 | Закриття вікна не блокує UI на `waitForFinished` | `src/gui/window.cpp` | `closing_` + `request_stop`; повторний `close()` після finished |
 | Delay-load `nvcuda.dll` з failure hook | `src/delay_load_hook.cpp`, `CMakeLists.txt` | `__pfnDliFailureHook2` |
-| HLS: потокова віддача, паралельні клієнти, безпечний stop | `src/hls_server.cpp`, `src/platform.hpp` | chunk 64 KiB; `socket_wait_readable`; `shutdown`→`join`→`close`; `inflight_` |
+| HLS: потокова віддача, паралельні клієнти, безпечний stop без UAF | `src/hls_server.cpp`, `src/platform.hpp` | chunk 64 KiB; `shared_ptr<HlsState>`; detach клієнтів; `shutdown`→`join` accept→`close`; cap `inflight`=32; `tests/test_hls_server.cpp` |
 | Оновлення: backup → успіх DelTree / збій Restore | `packaging/rtx-vsr.iss` | `BackupId`, `RestoreBackup`, `CleanupBackup`, `DeinitializeSetup` |
 | `stop` на консольному stdin Windows | `src/platform.hpp` | `WaitForSingleObject` для `FILE_TYPE_CHAR`, `PeekNamedPipe` для pipe |
 | Бенчмарк перевіряє `password_access_error` до запису профілю | `src/gui/window.cpp` | `start_benchmark` |

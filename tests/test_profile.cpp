@@ -78,6 +78,14 @@ int main() {
   CHECK(from_disk.gpu_uuid == "GPU-abc");
   CHECK(from_disk.scale == 3);
   CHECK(from_disk.input.url.find("secret") == std::string::npos);
+  // Overwrite existing file (Windows CRT rename fails without MoveFileEx REPLACE).
+  profile.scale = 2;
+  profile.name = "FPV-overwrite";
+  CHECK(rtx::save_profile_file(path, profile, error));
+  rtx::Profile overwritten;
+  CHECK(rtx::load_profile_file(path, overwritten, error));
+  CHECK(overwritten.scale == 2);
+  CHECK(overwritten.name == "FPV-overwrite");
   std::filesystem::remove(path);
 
   rtx::DependencyReport report;
