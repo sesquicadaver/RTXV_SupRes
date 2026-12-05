@@ -1,0 +1,233 @@
+Start testing: Dec 05 15:09 UTC
+----------------------------------------------------------
+1/15 Testing: adaptive
+1/15 Test: adaptive
+Command: "/home/ubuntu/rtxv-deps/wine-run.sh" "/agent/repos/rtxv_supres/build/test_adaptive.exe"
+Directory: /agent/repos/rtxv_supres/build
+"adaptive" start time: Dec 05 15:09 UTC
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.42 sec
+----------------------------------------------------------
+Test Passed.
+"adaptive" end time: Dec 05 15:09 UTC
+"adaptive" time elapsed: 00:00:01
+----------------------------------------------------------
+
+2/15 Testing: mailbox
+2/15 Test: mailbox
+Command: "/home/ubuntu/rtxv-deps/wine-run.sh" "/agent/repos/rtxv_supres/build/test_mailbox.exe"
+Directory: /agent/repos/rtxv_supres/build
+"mailbox" start time: Dec 05 15:09 UTC
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.41 sec
+----------------------------------------------------------
+Test Passed.
+"mailbox" end time: Dec 05 15:09 UTC
+"mailbox" time elapsed: 00:00:01
+----------------------------------------------------------
+
+3/15 Testing: metrics
+3/15 Test: metrics
+Command: "/home/ubuntu/rtxv-deps/wine-run.sh" "/agent/repos/rtxv_supres/build/test_metrics.exe"
+Directory: /agent/repos/rtxv_supres/build
+"metrics" start time: Dec 05 15:09 UTC
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.42 sec
+----------------------------------------------------------
+Test Passed.
+"metrics" end time: Dec 05 15:09 UTC
+"metrics" time elapsed: 00:00:01
+----------------------------------------------------------
+
+4/15 Testing: endpoint
+4/15 Test: endpoint
+Command: "/home/ubuntu/rtxv-deps/wine-run.sh" "/agent/repos/rtxv_supres/build/test_endpoint.exe"
+Directory: /agent/repos/rtxv_supres/build
+"endpoint" start time: Dec 05 15:09 UTC
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.41 sec
+----------------------------------------------------------
+Test Passed.
+"endpoint" end time: Dec 05 15:09 UTC
+"endpoint" time elapsed: 00:00:01
+----------------------------------------------------------
+
+5/15 Testing: catalog
+5/15 Test: catalog
+Command: "/home/ubuntu/rtxv-deps/wine-run.sh" "/agent/repos/rtxv_supres/build/test_catalog.exe"
+Directory: /agent/repos/rtxv_supres/build
+"catalog" start time: Dec 05 15:09 UTC
+Output:
+----------------------------------------------------------
+modes 47
+<end of output>
+Test time =   1.56 sec
+----------------------------------------------------------
+Test Passed.
+"catalog" end time: Dec 05 15:09 UTC
+"catalog" time elapsed: 00:00:01
+----------------------------------------------------------
+
+6/15 Testing: run_without_sdk
+6/15 Test: run_without_sdk
+Command: "/home/ubuntu/rtxv-deps/wine-run.sh" "/agent/repos/rtxv_supres/build/test_run_without_sdk.exe"
+Directory: /agent/repos/rtxv_supres/build
+"run_without_sdk" start time: Dec 05 15:09 UTC
+Output:
+----------------------------------------------------------
+бінарник зібрано без RTX Video SDK; потрібні CUDA Toolkit 12.x і RTX_VIDEO_SDK_ROOT
+бібліотеку CUDA-драйвера не знайдено
+<end of output>
+Test time =   1.49 sec
+----------------------------------------------------------
+Test Passed.
+"run_without_sdk" end time: Dec 05 15:09 UTC
+"run_without_sdk" time elapsed: 00:00:01
+----------------------------------------------------------
+
+7/15 Testing: timestamps
+7/15 Test: timestamps
+Command: "/home/ubuntu/rtxv-deps/wine-run.sh" "/agent/repos/rtxv_supres/build/test_timestamps.exe"
+Directory: /agent/repos/rtxv_supres/build
+"timestamps" start time: Dec 05 15:09 UTC
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.45 sec
+----------------------------------------------------------
+Test Passed.
+"timestamps" end time: Dec 05 15:09 UTC
+"timestamps" time elapsed: 00:00:01
+----------------------------------------------------------
+
+8/15 Testing: color
+8/15 Test: color
+Command: "/home/ubuntu/rtxv-deps/wine-run.sh" "/agent/repos/rtxv_supres/build/test_color.exe"
+Directory: /agent/repos/rtxv_supres/build
+"color" start time: Dec 05 15:09 UTC
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.58 sec
+----------------------------------------------------------
+Test Passed.
+"color" end time: Dec 05 15:09 UTC
+"color" time elapsed: 00:00:01
+----------------------------------------------------------
+
+9/15 Testing: transport
+9/15 Test: transport
+Command: "/home/ubuntu/rtxv-deps/wine-run.sh" "/agent/repos/rtxv_supres/build/test_transport.exe"
+Directory: /agent/repos/rtxv_supres/build
+"transport" start time: Dec 05 15:09 UTC
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   2.33 sec
+----------------------------------------------------------
+Test Passed.
+"transport" end time: Dec 05 15:09 UTC
+"transport" time elapsed: 00:00:02
+----------------------------------------------------------
+
+10/15 Testing: rtp_mpegts
+10/15 Test: rtp_mpegts
+Command: "/home/ubuntu/rtxv-deps/wine-run.sh" "/agent/repos/rtxv_supres/build/test_rtp_mpegts.exe"
+Directory: /agent/repos/rtxv_supres/build
+"rtp_mpegts" start time: Dec 05 15:09 UTC
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   2.23 sec
+----------------------------------------------------------
+Test Passed.
+"rtp_mpegts" end time: Dec 05 15:09 UTC
+"rtp_mpegts" time elapsed: 00:00:02
+----------------------------------------------------------
+
+11/15 Testing: profile
+11/15 Test: profile
+Command: "/home/ubuntu/rtxv-deps/wine-run.sh" "/agent/repos/rtxv_supres/build/test_profile.exe"
+Directory: /agent/repos/rtxv_supres/build
+"profile" start time: Dec 05 15:09 UTC
+Output:
+----------------------------------------------------------
+/agent/repos/rtxv_supres/tests/test_profile.cpp:150 CHECK failed: rtx::consumer_address(hls_client).empty()
+<end of output>
+Test time =   1.54 sec
+----------------------------------------------------------
+Test Failed.
+"profile" end time: Dec 05 15:09 UTC
+"profile" time elapsed: 00:00:01
+----------------------------------------------------------
+
+12/15 Testing: install_check
+12/15 Test: install_check
+Command: "/home/ubuntu/rtxv-deps/wine-run.sh" "/agent/repos/rtxv_supres/build/test_install_check.exe"
+Directory: /agent/repos/rtxv_supres/build
+"install_check" start time: Dec 05 15:09 UTC
+Output:
+----------------------------------------------------------
+[mpegvideo @ 00007fffff37e940] Format mpegvideo detected only with low score of 12, misdetection possible!
+<end of output>
+Test time =   1.70 sec
+----------------------------------------------------------
+Test Passed.
+"install_check" end time: Dec 05 15:09 UTC
+"install_check" time elapsed: 00:00:01
+----------------------------------------------------------
+
+13/15 Testing: audio_copy
+13/15 Test: audio_copy
+Command: "/home/ubuntu/rtxv-deps/wine-run.sh" "/agent/repos/rtxv_supres/build/test_audio_copy.exe"
+Directory: /agent/repos/rtxv_supres/build
+"audio_copy" start time: Dec 05 15:09 UTC
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.53 sec
+----------------------------------------------------------
+Test Passed.
+"audio_copy" end time: Dec 05 15:09 UTC
+"audio_copy" time elapsed: 00:00:01
+----------------------------------------------------------
+
+14/15 Testing: hls_server
+14/15 Test: hls_server
+Command: "/home/ubuntu/rtxv-deps/wine-run.sh" "/agent/repos/rtxv_supres/build/test_hls_server.exe"
+Directory: /agent/repos/rtxv_supres/build
+"hls_server" start time: Dec 05 15:09 UTC
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.46 sec
+----------------------------------------------------------
+Test Passed.
+"hls_server" end time: Dec 05 15:09 UTC
+"hls_server" time elapsed: 00:00:01
+----------------------------------------------------------
+
+15/15 Testing: precheck
+15/15 Test: precheck
+Command: "/home/ubuntu/rtxv-deps/wine-run.sh" "/agent/repos/rtxv_supres/build/test_precheck.exe"
+Directory: /agent/repos/rtxv_supres/build
+"precheck" start time: Dec 05 15:09 UTC
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.44 sec
+----------------------------------------------------------
+Test Passed.
+"precheck" end time: Dec 05 15:09 UTC
+"precheck" time elapsed: 00:00:01
+----------------------------------------------------------
+
+End testing: Dec 05 15:09 UTC
