@@ -3,7 +3,7 @@
 - Немає 10-бітного шляху і TrueHDR. Вхід, який NVDEC віддає не як NV12, зупиняє сеанс.
 - Після відкриття кодера роздільність не змінюється. Масштаб 3→2 до `avio_open2` за пробою кадрів і лімітом NVENC; бенчмарк — окремий сеанс на комбінацію.
 - `--self-check` вікна перевіряє наявність віджетів `start`, `gpu`, `profile`, `benchmark`. Збереження профілю, старт і зупинка сеансу цим режимом не покриті.
-- CUDA 13 несумісна з RTX Video SDK 1.1: ламає `NVSDK_NGX_CUDA_Init`. Потрібен CUDA Toolkit 12.x. `setup_build.ps1` не завантажує сам RTX Video SDK: його беруть з кабінету NVIDIA.
+- CUDA 13 несумісна з RTX Video SDK 1.1: ламає `NVSDK_NGX_CUDA_Init`. Потрібен CUDA Toolkit 12.x. `setup_build.ps1` ставить CUDA 12.6 і решту toolchain; RTX Video SDK — лише через `-SdkZipPath` / `-SdkRoot` / `RTX_VIDEO_SDK_ROOT` (кабінет NVIDIA). Драйвер дисплея не ставить.
 - Job `windows-cuda` ставить CUDA через `Jimver/cuda-toolkit@v0.2.36` (`12.6.3`). Версії `0.2.25`…`0.2.28` на Windows падали на `Path Validation Error` у кеші ще до `nvcc`.
 - Hosted GitHub Actions зараз не стартують (`account is locked due to a billing issue`). Pin CUDA і product smoke перевіряються після розблокування білінгу або на VM.
 - `packaging/ffmpeg-lgpl.sha256` опційний: після першої довіреної загрузки FFmpeg збережіть туди SHA-256, інакше `setup_build.ps1` лише попереджає.
@@ -31,7 +31,7 @@
 - ~~HIGH: HLS detach/UAF / no inflight cap~~ → DONE (F2; cap=32).
 - ~~HIGH: profile `atomic_write` без Win replace/flush~~ → DONE (F3).
 - HIGH: GUI round-trip шляхів через `QString::fromStdString` / `toStdString` для частини полів (`window_profile.cpp`) суперечить SPEC «UTF-8 → wide, не ACP».
-- HIGH: `packaging/setup_build.ps1` `Expand-ArchiveSafe` — `StartsWith($destFull)` без trailing separator (zip-slip префікс).
+- ~~HIGH: `setup_build.ps1` Expand-ArchiveSafe без trailing separator~~ → DONE (trailing `\` + `-SdkZipPath` / повний toolchain).
 - HIGH: `packaging/rtx-vsr.iss` SignTool закоментований; `components[].sha256` у stage не перевіряється при install (лише VC++/driver).
 
 ### MEDIUM
