@@ -14,6 +14,7 @@ https://github.com/sesquicadaver/RTXV_SupRes
 У комплект входять спільні бібліотеки FFmpeg (LGPL). Повний відповідний вихідний код цієї збірки FFmpeg надається на письмову вимогу протягом щонайменше трьох років після отримання вами копії програми (LGPL §6(d)).
 Запит: відкрийте issue або напишіть на сторінку https://github.com/sesquicadaver/RTXV_SupRes з темою «FFmpeg source offer».
 Типова збірка пакета: BtbN FFmpeg win64-lgpl-shared 7.1 (див. README).
+Копія в репозиторії: `third_party/ffmpeg-n7.1.5-12-g1fdbca85aa-win64-lgpl-shared-7.1` і `third_party/ffmpeg-n7.1.5-12-g1fdbca85aa-win64-lgpl-shared-7.1.zip`. Ліцензія цієї збірки — `third_party/ffmpeg-n7.1.5-12-g1fdbca85aa-win64-lgpl-shared-7.1/LICENSE.txt`. Ті самі DLL лежать у `build/`.
 
 --- Qt (LGPL) ---
 Qt 6 Widgets розкладається поруч із rtx-vsr.exe. Відповідні умови LGPL Qt і пропозиція джерел — за тією ж адресою репозиторію з темою «Qt source offer».
