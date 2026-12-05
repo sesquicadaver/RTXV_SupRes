@@ -131,7 +131,7 @@ rtx::Profile Window::profile_from_form() const {
       profile.output.rtp_port_max = output_rtp_max_->value() > 0 ? output_rtp_max_->value() : -1;
     }
     if (output_params_->isVisible()) {
-      read_rtx::gui::params_line(output_params_->text(), profile.output.params);
+      rtx::gui::read_params_line(output_params_->text(), profile.output.params);
     }
   }
   if (output_host_->isVisible()) {
@@ -203,7 +203,7 @@ rtx::Profile Window::profile_from_form() const {
       profile.input.rtp_port_max = input_rtp_max_->value() > 0 ? input_rtp_max_->value() : -1;
     }
     if (input_params_->isVisible()) {
-      read_rtx::gui::params_line(input_params_->text(), profile.input.params);
+      rtx::gui::read_params_line(input_params_->text(), profile.input.params);
     }
   }
   apply_input_rtp_payload(profile);

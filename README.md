@@ -14,14 +14,21 @@
 
 Лише Windows 11 x64, PowerShell, генератор `Visual Studio 17 2022`. Каталог `build` створюється цією командою. Чужий `build` (з іншого комп'ютера чи іншої платформи) перед цим видаляється.
 
-RTX Video SDK скрипт не завантажує. Його розпаковують з кабінету NVIDIA так, щоб у корені були `include\nvsdk_ngx_defs.h`, `samples\RTX_Video_API\` і десь у дереві `nvngx_vsr.dll`. Корінь задається як `RTX_VIDEO_SDK_ROOT`.
+`packaging\setup_build.ps1` ставить **усі автоматично доступні** залежності збірки: winget (якщо треба), Git, MSVC 2022 Build Tools + Windows SDK, CMake, CUDA Toolkit **12.6** (без драйвера дисплея), FFmpeg LGPL shared, Python + aqtinstall + Qt 6.8 MSVC2022, Inno Setup. Драйвер NVIDIA і CUDA 13 **не** ставить.
+
+RTX Video SDK з кабінету NVIDIA публічного URL не має. Варіанти: `-SdkZipPath` (локальний zip), `-SdkRoot` / `$env:RTX_VIDEO_SDK_ROOT` на вже розпакований корінь з `include\nvsdk_ngx_defs.h`, `samples\RTX_Video_API\`, `nvsdk_ngx_d.lib` (і бажано `nvngx_vsr.dll`).
 
 ```powershell
 Set-Location C:\RTXV_SupRes
+# від адміністратора, якщо треба ставити MSVC/CUDA/winget:
 powershell -NoProfile -ExecutionPolicy Bypass -File .\packaging\setup_build.ps1
+# якщо SDK уже завантажено як zip:
+powershell -NoProfile -ExecutionPolicy Bypass -File .\packaging\setup_build.ps1 -SdkZipPath C:\Downloads\rtx_video_sdk.zip -SdkRoot C:\RTX
+# лише список відсутнього:
+powershell -NoProfile -ExecutionPolicy Bypass -File .\packaging\setup_build.ps1 -Plan
 ```
 
-Повторний запуск нічого не перевстановлює, якщо інструменти вже є. Код 0 — інструменти і заголовок SDK знайдені. Код 2 — інструменти є, а `RTX_VIDEO_SDK_ROOT` ще не вказує на SDK. Драйвер NVIDIA цей скрипт не ставить.
+Повторний запуск нічого не перевстановлює, якщо інструменти вже є. Код 0 — інструменти і повне дерево SDK знайдені. Код 2 — toolchain є, SDK ще ні. Після успіху підключіть `%LOCALAPPDATA%\rtx-vsr-build\build-env.ps1` (там же `FFMPEG_ROOT`, CUDA, Qt, `RTX_VIDEO_SDK_ROOT`, PATH з `ffmpeg\bin`).
 
 Далі в тому самому вікні. Шляхи FFmpeg, CUDA і Qt мають збігатися з тим, що щойно знайшов або поставив `setup_build.ps1`. Після успішного проходу їх можна взяти з `%LOCALAPPDATA%\rtx-vsr-build\build-env.ps1`.
 

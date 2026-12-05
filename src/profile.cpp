@@ -4,12 +4,45 @@
 
 #include <fstream>
 #include <sstream>
+#include <system_error>
+
+#ifdef _WIN32
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#else
+#include <fcntl.h>
+#include <unistd.h>
+#endif
 
 namespace rtx {
 namespace {
 
 bool secret_parameter(const std::string& key) {
   return key == "passphrase" || key == "password" || key == "secret" || key == "token";
+}
+
+bool flush_path(const std::filesystem::path& path) {
+#ifdef _WIN32
+  const HANDLE handle =
+      CreateFileW(path.c_str(), GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr,
+                  OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+  if (handle == INVALID_HANDLE_VALUE) {
+    return false;
+  }
+  const BOOL ok = FlushFileBuffers(handle);
+  CloseHandle(handle);
+  return ok != 0;
+#else
+  const int fd = ::open(path.c_str(), O_RDWR);
+  if (fd < 0) {
+    return false;
+  }
+  const int ok = ::fsync(fd);
+  ::close(fd);
+  return ok == 0;
+#endif
 }
 
 std::string params_json(const std::vector<std::pair<std::string, std::string>>& params) {
@@ -135,13 +168,27 @@ bool atomic_write(const std::filesystem::path& path, const std::string& body, st
       return false;
     }
   }
-  std::error_code failure;
-  std::filesystem::rename(temporary, path, failure);
-  if (failure) {
-    std::filesystem::remove(temporary);
+  flush_path(temporary);
+#ifdef _WIN32
+  // Microsoft CRT: std::rename не замінює вже наявний файл призначення.
+  const BOOL replaced = MoveFileExW(temporary.c_str(), path.c_str(),
+                                    MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH);
+  if (replaced == 0) {
+    std::error_code ignored;
+    std::filesystem::remove(temporary, ignored);
     error = "не вдалося замінити файл профілю";
     return false;
   }
+#else
+  std::error_code failure;
+  std::filesystem::rename(temporary, path, failure);
+  if (failure) {
+    std::filesystem::remove(temporary, failure);
+    error = "не вдалося замінити файл профілю";
+    return false;
+  }
+#endif
+  flush_path(path);
   error.clear();
   return true;
 }
